@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Advanced Quiz — Final</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-light">
+
+  <header class="topbar">
+    <div class="brand">🎓 Advanced Quiz</div>
+    <div class="controls">
+      <select id="themeSelect" title="Theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="neon">Neon</option>
+      </select>
+      <button id="leaderOpen" class="btn ghost">Leaderboard</button>
+    </div>
+  </header>
+
+  <!-- START -->
+  <main id="startPanel" class="card center">
+    <h1>Welcome</h1>
+
+    <div class="row">
+      <label for="playerName">Name</label>
+      <input id="playerName" placeholder="Your name (optional)" />
+    </div>
+
+    <div class="row">
+      <label for="qCount">Number of questions</label>
+      <select id="qCount">
+        <option value="5">5</option>
+        <option value="8" selected>8</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+      </select>
+    </div>
+
+    <div class="row">
+      <label><input id="shuffleQ" type="checkbox" checked /> Shuffle questions & options</label>
+    </div>
+
+    <div class="actions">
+      <button id="startBtn" class="btn primary">Start Quiz</button>
+      <button id="clearLeaderBtn" class="btn ghost">Clear Leaderboard</button>
+    </div>
+  </main>
+
+  <!-- QUIZ -->
+  <main id="quizPanel" class="card hidden">
+    <div class="meta">
+      <div id="progressText">Q 1 / 8</div>
+      <div class="progressBar"><div id="progressFill"></div></div>
+      <div id="timer">00:30</div>
+    </div>
+
+    <section id="questionCard" class="questionCard animate-fade"></section>
+
+    <div class="lifelines">
+      <button id="btn5050" class="btn lifeline">50/50</button>
+      <button id="btnSkip" class="btn lifeline">Skip</button>
+      <button id="btnTime" class="btn lifeline">+15s</button>
+    </div>
+
+    <p id="hintBox" class="hint hidden"></p>
+
+    <nav class="nav">
+      <button id="prevBtn" class="btn ghost">← Prev</button>
+      <div class="nav-right">
+        <button id="submitBtn" class="btn accent">Submit Now</button>
+        <button id="nextBtn" class="btn primary">Next →</button>
+      </div>
+    </nav>
+  </main>
+
+  <!-- RESULT -->
+  <aside id="resultPanel" class="card hidden">
+    <h2 id="resultTitle">Your Results</h2>
+    <div id="resultSummary"></div>
+    <div class="result-actions">
+      <button id="restartBtn" class="btn primary">Restart</button>
+      <button id="backHomeBtn" class="btn ghost">Home</button>
+      <button id="saveScoreBtn" class="btn accent">Save to Leaderboard</button>
+    </div>
+  </aside>
+
+  <!-- LEADERBOARD -->
+  <section id="leaderboardPanel" class="card hidden">
+    <h3>Leaderboard</h3>
+    <ol id="leaderList"></ol>
+    <div class="actions">
+      <button id="closeLeaderBtn" class="btn ghost">Close</button>
+      <button id="clearAllLeaderBtn" class="btn ghost">Clear Leaderboard</button>
+    </div>
+  </section>
+
+<script src="script.js"></script>
+</body>
+</html>
